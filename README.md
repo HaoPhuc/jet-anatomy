@@ -1,73 +1,101 @@
-# Workbench example in the fusion-machine-anatomy skill
+# JET anatomy
 
-Open **index.html** directly. To create **WEST.html** run `node checks/pack.mjs` before the offline test. This is the WEST example. See [the adaptation guide](../../references/spm1-workspace.md) before using it for another device.
+An interactive 3D study model of JET, the Joint European Torus at Culham, United Kingdom.
 
-# WEST Tokamak · Phase 2
+Open **index.html** in a browser with WebGL. No install, build step, account or server is needed. Keep `vendor/`, the CSS files, `data.js` and `machine.js` beside it. **JET.html** is the same viewer in one portable file.
 
-An offline study model of WEST at CEA Cadarache, France. Open **index.html** in a WebGL-enabled browser, keeping the CSS files, `vendor/`, `data.js` and `machine.js` beside it. **WEST.html** contains the same viewer in one portable file. No package install, account, network or server is needed to explore. Published source links need internet access. Optional hand input loads MediaPipe on demand and uses your camera locally. Voice uses the browser speech service, which may send audio off-device. Both require explicit activation. Typed commands work offline.
+**Reference only.** Positions come from published papers and figures. Shapes that are not public are drawn as schematic and say so on their sheets. Do not use this model for engineering, installation or operation.
 
-The workspace follows MinimaK SPM1 with Colour, Greyscale, Blueprint and Hologram. Use the cube menu to change the appearance. Start with the assembled machine. **Cutaway** opens the front. **Run guide** follows the heat path. **Divertor example** jumps directly to a plasma-facing unit. **Lawson** shows the ignition line and four other machines. WEST has no point there, because no source opened here gives its triple product. **Install** lists the drawn joints with counts from the model, and prints them or saves them as CSV. The joints are illustrative. Unknown values read "Awaiting owner data". **Documentation** downloads the tagged study reference as HTML.
+## What is drawn
 
-Reference only. This schematic identifies subsystems. It cannot establish as-built dimensions, tolerances, operating limits, assembly steps or maintenance procedures.
+One state of the machine: JET with the **ITER-like wall**, as used in the deuterium-tritium campaigns of 2021 and 2023. The main chamber is mostly beryllium and the divertor is tungsten or tungsten coated. A value from another period says which period it belongs to.
 
-## Explore the lower target
+The model has 17 parts: plasma, divertor, beryllium limiters, upper dump plates, inner wall cladding, 32 D-shaped toroidal coils, iron core with eight limbs, primary coil, outer poloidal coils, divertor coils, error field coils, vacuum vessel in eight octants, ports, mechanical structure, neutral beam injectors, ion cyclotron antennas and the lower hybrid launcher.
 
-1. Choose **Cutaway** and switch off **Plasma**. Select **Lower divertor** in the list or pick a visible sector. Choose **Inspect component**.
-2. Select a sector or use the arrows. **Take apart** separates the cooled target, attachments and support plate. The small arrows beside All show the illustrative sequence.
-3. Choose **Inside a PFU** or click a row in the focused sector. Pick any of the 38 plasma-facing units from the selector. The section opens successive layers along the tube. The tungsten, soft copper and CuCrZr tube stay bonded. Select the twisted insert to read its sheet.
-4. Esc returns one level at a time. Done leaves inspection. Choose **All components** to return to the search list. A retained sheet stays with its component until closed with ×.
+## Look around
 
-## Controls
+Start with the assembled machine. **Cutaway** opens octants 5 to 7. **Explode** separates the systems. **Take the divertor apart** opens one of 24 drawn sectors down to the tungsten lamellae of tile 5. **Run guide** follows a pulse, then gives the machine's history and its D-T records with sources. **Lawson** plots two JET shots with this wall, one older JET shot and three other machines. **Install** lists the drawn joints with counts from the model, and prints them or saves them as CSV. It is a reference and not a work instruction. Unknown values read "Awaiting owner data". **Documentation** downloads the tagged study reference as HTML. The cube menu changes between Colour, Greyscale, Blueprint and Hologram.
 
 | Action | Mouse, touch or keyboard |
 | --- | --- |
 | Orbit | Drag, or focus the canvas and press the arrow keys |
-| Pan | Right-drag, Shift-drag or Shift with arrows |
-| Zoom | Wheel, pinch or + and − |
+| Pan | Right-drag, Shift-drag, or Shift with arrows |
+| Zoom | Wheel, pinch, or + and − |
 | Frame | Home icon or 0 |
-| Find and inspect | / to search, select then I, double-click, or the arrow in the list |
-| Vacuum vessel | H or the eye beside Cutaway hides or restores the wall without moving the camera. Shared links remember this setting. |
+| Find and inspect | / to search. Then I, double-click, or the arrow in the list |
+| Hide the vacuum vessel | H, or the eye beside Cutaway |
 | Plasma | P in Cutaway |
-| Explode and spread | E and [ or ] |
-| Cycle pieces | Comma and period |
+| Explode and spread | E, then [ or ] |
+| Step through pieces | Comma and period |
+| Take apart | T |
 | Ghost other parts | G |
-| Take apart | T for the lower target or illustrative ports |
 | Sheets while inspecting | Click a sub-part to open its sheet. S shows or hides all sheets, L tidies them, Z zooms to a sub-part |
 | Voice, hand control | V, X |
-| Follow a connection | Use the link in the record. Backspace returns to the previous inspection |
-| Share | Copy link. Local file links work on machines with the same path. For web links serve the static files together |
-| Phone | Scroll down for the record. Diagram returns to the same view |
+| Step back | Esc. Backspace returns to the previous inspection |
+| Panel width | Drag the divider, or focus it and press Left or Right |
+| Share | Copy link. The link keeps the part, step, theme and camera |
+| Phone | Scroll down for the record. **Diagram** returns to the view |
 
-## What the sources establish
+In a link, `cut=1` opens the cutaway. Without it the machine is closed.
 
-The model represents the 2021 full tungsten lower target. [CEA’s installation report](https://irfm.cea.fr/2021/09/west-s-habille-en-monobloc/) gives 456 units with 35 monoblocks each. The 12 sectors and 38 units per sector follow [the WEST research plan](https://irfm.cea.fr/wp-content/uploads/2024/12/WEST_research_plan_v1_2015_02-1.pdf#page=107). Earlier test articles have a different projected total. The sheet distinguishes the qualification dimensions from the tapered drawing.
+Hand input loads MediaPipe on demand and uses the camera locally. Voice uses the browser speech service, which may send audio off the device. Both need explicit activation.
 
-Open Sources for the complete ledger and omissions. Select a published tag to open the corresponding document. Derived values include their arithmetic. Assumed values describe this drawing. Awaiting owner data denotes a gap. The plasma is a representative boundary, not a discharge simulation. Azimuths increase counterclockwise from the drawing’s +X axis viewed from above. They do not identify survey datums or official sector numbers.
+## Evidence
 
-The exterior is opened for study. The central stack, four external copper bands, six port assemblies, interfaces and mounting details are illustrative. Shields, iron return limbs, diagnostics and most plant services are omitted. The sector view uses simple outer surfaces. The single-unit view replaces these with bored solids and a longitudinal cutaway. Colours identify parts.
+Every value on the page carries a tag. The full list with links is under **Sources**.
 
-## Maintain the model
+| Tag | Meaning |
+| --- | --- |
+| Published · S1 to S25 | Read in that source. A value read off a figure says so |
+| Derived | Worked out from tagged values, with the arithmetic shown |
+| Assumed | Describes this drawing, not the machine |
+| Awaiting owner data | No public value was found, so none is given |
 
-- `data.js` holds the evidence, sources, part records, glossary, connections, sheets, Lawson chart (`LAWSON`) and Install text (`INSTALL`). For a new device, replace both and read [the shared feature set](../../references/shared-features.md).
-- `MACHINE_DOCS.VESSEL_VIEW` in `data.js` names the enclosure parts. Use `{ label: 'Outer vessel', parts: ['outerVessel'] }` for a drawn cryostat with that ID. Use `null` if no enclosure is drawn. This example labels the vacuum vessel because the cryostat is omitted.
-- `machine.js` builds the geometry in centimetres, with Z up. Angle and dimensional approximations are identified in the code and records.
-- `index.html` owns the camera, ink and lighting passes, interactions, links and window.__app.
-- For a new device, replace the header SVG (`.coil-mark`), embedded tab icon and overview (`magnetDrawing` and its SVG viewBox). Adapt the artwork checks in `checks/west.js` and `checks/workspace.js` to the new geometry.
-- The WEST example draws an illustrative pink edge with extra light near the lower divertor. For a different machine, follow the [plasma appearance guide](../../references/rendering.md#plasma-appearance). Adapt `plasmaMaterial()` and the WEST-specific pixel checks in `checks/plasma.js` together.
-- `workspace.css` supplies the MinimaK layout. `west.css` adapts its inspector and technical sheets. `fonts.css` embeds Archivo and Red Hat Mono with their OFL licences.
-- `vendor/` contains Three.js r160 and the MIT licence.
-- `node checks/pack.mjs` regenerates the portable copy from the source files.
+Where two sources disagree, both are listed and nothing is averaged. Five older papers were read only as abstracts. Their entries say so.
 
-### Check locally
+- **From figures:** first wall outline, vessel skins, divertor and poloidal coil positions, iron core outline and toroidal coil shape.
+- **Plasma:** a simplified shape inside the drawn wall, not a reconstructed equilibrium.
+- **Schematic:** ports with their covers, bolts and gaskets, vessel wall build-up, mounts and feet, coil supports, limiter beams, antenna interior, injector boxes and the lower hybrid launcher.
+- Octant 1 is drawn on the +X axis and octants increase counterclockwise. The drawing does not give a compass direction.
 
-Use Node 18 or newer and Chrome, Chromium or Edge. Run one suite at a time without editing the files during a run. In PowerShell 7 or a POSIX shell, run the following from the project folder. Use UTF-8 output for the gate JSON.
+## Open data gaps
+
+- Port schedule: number, sizes and which system uses which port
+- Vessel wall thickness, and the shape of supports and tile mounts
+- Turns and currents of the divertor coils, and turns of the outer poloidal coils
+- Height of the error field coils
+- Number of outer limiters
+- Number of divertor tile modules. The 24 sectors are a drawing choice
+- Size of the injector boxes
+- Position of the ITER-like antenna, and the outline of the shattered pellet injector at octant 1
+- Plasma edge, elongation and triangularity for a D-T pulse
+- Lower hybrid system. Sources give 3.45 and 3.7 GHz, and 6 and 7.3 MW
+- Neutral beam power. Sources give 33 and 34 MW
+- Number of the last pulse. Sources give 105,842 and 105,929
+- Fasteners, seals, torques and any installation sequence
+
+## Checks
+
+You need Node 22 or newer and Chrome, Edge or Chromium. Run one browser suite at a time. On Windows, `CHECK_FLAGS=--use-angle=d3d11` uses the graphics card and is much faster.
 
 ```sh
 node checks/check-data.mjs data.js --cite-file index.html --cite-file data.js --release
 node checks/check.mjs . checks/smoke.json out/smoke
 node checks/check.mjs . checks/parity.json out/parity
-node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states "home;cut:A.setMode('cut');plasma:A.inspect('plasma');inspect:A.inspect('lower');apart:A.setApart(true);unit:A.setUnit(19)" --links "#part=lower&piece=sector-at-300&unit=19&sheets=cooling-tube;#part=ports&apart=1&step=2;#hide=vessel&cut=0&theme=dark" > out/gate.json
+node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states checks/states.json --drawn-elsewhere plasma --numbered-ok > out/gate.json
 node checks/check.mjs . out/gate.json out/gate
 node checks/pack.mjs
 node checks/check.mjs . checks/offline.json out/offline
 ```
+
+`--numbered-ok` is there because JET numbers its octants. In Windows PowerShell 5.1, `>` can add a byte order mark that breaks the JSON file. Run the gate line in Git Bash or PowerShell 7. `parity.json` tests the features that every machine in the hub shares.
+
+`node hub/render.mjs` recreates the transparent images in `hub/`. It also needs Python with Pillow.
+
+## Publish
+
+The folder is the site. Any static host works, also under a subfolder. Serve `index.html` with its CSS, JavaScript and `vendor/` files. There is no build command. Hand input needs HTTPS.
+
+## Credits
+
+Three.js: MIT. Fonts: Archivo and Red Hat Mono, OFL. See [THIRD-PARTY.md](THIRD-PARTY.md). No photograph, drawing or CAD file from any source is included. This project is independent of UKAEA and EUROfusion.

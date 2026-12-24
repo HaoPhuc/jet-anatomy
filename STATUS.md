@@ -3,6 +3,7 @@
 Updated 2026-12-24.
 
 ## Done
+- README, AGENTS, THIRD-PARTY and `hub/hub-entry.json` written.
 - Page, geometry (`machine.js`) and sourced data (`data.js`) for JET with the ITER-like wall.
 - JET-specific checks. Shared parity checks unchanged.
 - Last runs: data check in release mode, smoke, parity 68 of 68, layout gate in four themes, offline copy. All without failures.
@@ -11,7 +12,7 @@ Updated 2026-12-24.
 - Independent review done. Its findings are worked in, and every suite passed again on the repacked version.
 
 ## Next
-- Write `README.md` (still the text of the starter), `AGENTS.md`, `THIRD-PARTY.md` and `hub/hub-entry.json`.
+- Nothing open in the build. Publishing and the hub entry are for the owner to decide.
 
 ## Open questions
 - Port number, sizes and allocation. Vessel wall thickness. Supports and tile mounts.
