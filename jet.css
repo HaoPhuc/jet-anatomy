@@ -256,3 +256,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #install .await{color:var(--hi-text)}
 #instDoc .tw:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 #inspBody [data-lawson=none]{border-left:3px solid var(--hi);padding-left:10px}
+
+/* Run guide: dated history */
+#inspBody dl.history{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:10px 14px;margin:10px 0 16px;font-size:.8125rem;line-height:1.5}
+#inspBody dl.history dt{font-weight:650;color:var(--ink)}
+#inspBody dl.history dd{margin:0}

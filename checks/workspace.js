@@ -23,18 +23,18 @@ for(const theme of ['greyscale','blueprint','dark','lab']){
 }
 by('tsDocs').onclick();
 const guide=await (await fetch(by('tsDocs').href)).text();
-ok(guide.includes('WEST')&&guide.includes('Cooling tube')&&guide.includes('Awaiting owner data')&&!guide.includes('SPM1'),'downloaded guide uses WEST evidence and preserves gaps');
+ok(guide.includes('JET')&&guide.includes('ITER-like wall')&&guide.includes('Tile 5 lamellae')&&guide.includes('Awaiting owner data')&&!guide.includes('SPM1'),'downloaded guide uses JET evidence and preserves gaps');
 for(const id of ['bSettings','bVoice','bHand','bHelp','tSources']){
  click(id);ok(by('dialog').open&&by('contents').children.length,id+' opens without hardware access');click('closeDialog');
 }
-click('bFind');by('search').value='lower divertor';by('search').dispatchEvent(new Event('input'));
-ok(document.querySelector('[data-part=lower]'),'component search finds the lower target');
+click('bFind');by('search').value='divertor';by('search').dispatchEvent(new Event('input'));
+ok(document.querySelector('[data-part=divertor]'),'component search finds the divertor');
 by('search').value='';by('search').dispatchEvent(new Event('input'));
 by('compFilter').value='field';by('compFilter').dispatchEvent(new Event('change'));
-ok(document.querySelectorAll('#list .tg').length===1 && document.querySelector('[data-part=coils]'),'group filter limits the tree');
-document.querySelector('[data-part=coils] .eye').click();await settle();
-ok(A.linkOf().includes('hide=coils')&&!A.piecesOf.get('coils').some(p=>p.children.some(m=>m.visible)),'visibility toggles affect the model and link');
-document.querySelector('[data-part=coils] .eye').click();
+ok(document.querySelectorAll('#list .tg').length===1 && document.querySelector('[data-part=tf]'),'group filter limits the tree');
+document.querySelector('[data-part=tf] .eye').click();await settle();
+ok(A.linkOf().includes('hide=tf')&&!A.piecesOf.get('tf').some(p=>p.children.some(m=>m.visible)),'visibility toggles affect the model and link');
+document.querySelector('[data-part=tf] .eye').click();
 click('bViews');document.querySelector('button[data-view=front]').click();await settle();
 ok(A.goal.el===0&&A.goal.az===-90,'camera dock sets a front view');
 click('bHome');click('bPanels');await settle();
@@ -48,8 +48,8 @@ for(const id of [...A.install.pick]){
 click('instKit');await settle();const kit=A.linkOf();A.closeInstall();await settle();A.applyLink(kit);await settle();
 ok(A.install.open&&kit.startsWith('#install='),'a link reopens Install');
 by('tsExplore').click();await settle();ok(!A.install.open&&by('install').hidden,'Study returns to the model');
-click('tRun');by('inspBody').querySelectorAll('button.primary')[3].click();await settle();
-ok(A.iso.part==='lower' && A.iso.unit===19 && by('record').isConnected,'Run guide reaches the PFU section');
-click('bSheets');A.keep('Cooling tube');await settle();
+click('tRun');by('inspBody').querySelectorAll('button.primary')[5].click();await settle();
+ok(A.iso.part==='divertor' && A.iso.apart && by('record').isConnected,'Run guide reaches the open divertor');
+click('bSheets');A.keep('Tile 5 carrier');await settle();
 ok(document.querySelector('#hud .sheet')?.offsetWidth>0,'keeping a sheet brings the sheet back into view');
 return out;
