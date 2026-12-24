@@ -64,7 +64,7 @@
     ['Main tile size','About 10 × 30 × 6 cm','S11'],['New beryllium surface in the machine','About 40 m²','S10']
   ],'Beryllium is light, so what enters the plasma from the wall does less harm than tungsten would.');
   sheet('limiters','Beryllium tiles',[['Assembly','7 beryllium segments on one carrier','S11'],['Surface cuts','12 × 12 mm squares, 16 mm deep','S10'],['Rows drawn','26 inner, 25 outer',a]],'The fine surface cuts limit heat stress. They are too small to draw here.');
-  sheet('limiters','Support beam',[['Tile carrier','Vacuum-cast Inconel 625','S11'],['Beam profile drawn','Simplified',a]],'The mount to the vessel is not published in the sources opened here.');
+  sheet('limiters','Support beam',[['Tile carrier','Vacuum-cast Inconel 625','S11'],['Beam profile drawn','Simplified',a]],'The mounts to the vessel wall are drawn as short plates. Their real shape is not in the sources opened here.');
 
   part('dump','Upper dump plates','inside',8,'#8fa39c','Beryllium tiles across the roof of the chamber. They take the load when a plasma moves upwards and ends.',[
     ['Beams around the ring','64','S12'],['Tiles per beam','8','S12'],['Tiles in total','64 × 8 = 512',d],['Tile width drawn','4.5°',a]
@@ -86,7 +86,7 @@
   sheet('tf','Winding pancakes',[['Conductor','Copper with silver, liquid-cooled','S3'],['Inner leg','373.5 × 260 mm, drawing','S3'],['Outer leg','371 × 338 mm, drawing','S3'],['Energy lost per pulse','5 GJ','S7'],['Nose taper drawn','Follows the 11.25° wedge',a]],'The insulation is based on epoxy resin. The tan colour stands for it.');
   sheet('tf','Pancake insulation',[['Between pancakes','8 mm','S3'],['Between turns','2 mm','S3'],['To ground','6 mm','S3']],'The thin dark line is the layer between the two pancakes.');
 
-  part('core','Iron transformer core','field',9,'#c4552f','A steel core that links the primary coil to the plasma. The plasma is the single-turn secondary of this transformer.',[
+  part('core','Iron transformer core','field',9,'#b85231','A steel core that links the primary coil to the plasma. The plasma is the single-turn secondary of this transformer.',[
     ['Return limbs','8','S6'],['Weight, 1981 and 2007','About 2,800 t',['S6','S1']],['Weight, design stage','2,500 t','S3'],
     ['Height','About 11.8 m, figure ±0.4 m','S1'],['Limb radii drawn','6.0 to 7.5 m, figure ±0.2 m','S1'],['Limb width drawn','1.3 m',a],['Limb angles drawn','Between the octants',a],
     ['Drawn weight','340 m³ × 7.65 t/m³ = 2,600 t',d]
@@ -117,6 +117,8 @@
   ],'They were assembled and sealed inside the vessel. D3 and D4 are drawn up to 5 cm inboard of the reading to clear the drawn wall. The order D1 to D4 from inside to outside is our reading.');
   sheet('divCoils','Coil case',[['Material','Inconel','S9'],['Wall drawn','14 mm',a]],'The case keeps the epoxy apart from the vessel vacuum.');
   sheet('divCoils','Conductor blocks',[['Insulation','Glass and epoxy','S9'],['Block pattern drawn','Illustrative',a]],'Shown so that the cut face reads as a winding.');
+
+  sheet('divCoils','Coil feet',[['Shape and number drawn','16 per ring',a]],'Short supports between coil and wall. The real supports are not in the sources opened here.');
 
   part('efcc','Error field correction coils','field',4,'#ce8047','Four large coils outside the vessel. They cancel small errors in the magnetic field.',[
     ['Coils','4, at octants 1, 3, 5 and 7','S4'],['Span','70° each','S4'],['Turns','16','S4'],['Highest current','6 kA per turn','S4'],['Distance from the axis','5.3 to 7 m','S4'],['Height drawn','4.8 m',a],['Height, as built',null,u]

@@ -362,7 +362,7 @@
       const lid=merge([box(rm-hr-7,rm+hr+7,-15,15,352,355),box(rm-hr-7,rm+hr+7,-15,15,355.6,359)]);
       for(let n=1;n<=8;n++){
         const q=(n-1)*45,plain=![3,4,8].includes(n);
-        const pc=piece('ports','Main port, octant '+n,q,{dx:250,out:60,front:zone(q),best:n===2});
+        const pc=piece('ports','Main port, octant '+n,q,{dx:250,out:60,front:zone(q),best:n===7});
         add(pc,neck,'steel','Port duct');
         add(pc,plain?cover:frame,'steel2','Cover plate',{ex:[46,0,0]});
         add(pc,seal,'copper','Gasket',{ex:[23,0,0]});
@@ -376,6 +376,16 @@
     // ---------- First wall ----------
     const inWall=smooth(D.wall,120,false),outWall=smooth(D.wallOut,120,false);
     const between=(line,test)=>line.filter(test);
+    // Illustrative mounts: short plates from a line to the nearest point of the vessel wall. `half` is in degrees.
+    const toWall=([r,z])=>innerDense.reduce((b,q)=>Math.hypot(q[0]-r,q[1]-z)<Math.hypot(b[0]-r,b[1]-z)?q:b);
+    function mounts(points,half,t=2.4){
+      return merge(points.map(p=>{
+        const q=toWall(p),l=Math.hypot(q[0]-p[0],q[1]-p[1]),x=(q[0]-p[0])/l,z=(q[1]-p[1])/l,e=.4;
+        const a=[p[0]-x*e,p[1]-z*e],b=[q[0]+x*e,q[1]+z*e];
+        return arc([[a[0]-z*t,a[1]+x*t],[b[0]-z*t,b[1]+x*t],[b[0]+z*t,b[1]-x*t],[a[0]+z*t,a[1]-x*t]],-half,2*half,1);
+      }));
+    }
+    const some=(line,n)=>seq(n,i=>line[Math.round((i+.5)*(line.length-1)/n)]);
     // Cut a line into `n` equal lengths with a gap, for tiles.
     function pieceUp(line,n,gap){
       const c=new THREE.CatmullRomCurve3(line.map(([x,y])=>V(x,y,0))),L=c.getLength();
@@ -386,11 +396,11 @@
       const line=between(inWall,([r,z])=>z<166&&z>-112),n=26; // about 10 cm tall tiles (S11)
       const width=9.3,seg=width/7; // degrees: about 30 cm at the wall (S11)
       const tiles=merge(pieceUp(line,n,.6).flatMap(l=>seq(7,k=>{const bow=[2.2,.9,.15,0,.15,.9,2.2][k];return plate(offset(l,bow,false),offset(l,6,false),-width/2+k*seg+.06,seg-.12,1)})));
-      const backing=plate(offset(line,6.6,false),offset(line,11,false),-3.6,7.2,3);
+      const backing=merge([plate(offset(line,6.6,false),offset(line,11,false),-3.6,7.2,3),mounts(some(offset(line,11,false),5),2.4)]);
       // Outer poloidal limiters flank the antennas.
       const far=between(outWall,([r,z])=>z<150&&z>-80),m=25;
       const tilesOut=merge(pieceUp(far,m,.6).flatMap(l=>seq(7,k=>{const bow=[2.2,.9,.15,0,.15,.9,2.2][k];return plate(offset(l,bow,false),offset(l,6,false),-2.1+k*.6+.03,.54,1)})));
-      const backingOut=plate(offset(far,6.6,false),offset(far,14,false),-1.3,2.6,1);
+      const backingOut=merge([plate(offset(far,6.6,false),offset(far,14,false),-1.3,2.6,1),mounts(some(offset(far,14,false),6),.9)]);
       for(let k=0;k<16;k++){
         const deg=11.25+22.5*k,pc=piece('limiters','Inner wall, '+deg.toFixed(1)+'°',deg,{dx:110,out:30,front:zone(deg)});
         add(pc,tiles,'beryllium','Beryllium tiles');add(pc,backing,'steel2','Support beam');
@@ -401,7 +411,7 @@
       }
       // Cladding between the guard limiters, set back from their faces.
       const back=between(inWall,([r,z])=>z<160&&z>-105);
-      const panels=merge(pieceUp(offset(back,7,false),13,.8).flatMap(l=>[-1,1].map(s=>plate(l,offset(l,1.6,false),s>0?.12:-6.1,5.98,2))));
+      const panels=merge([...pieceUp(offset(back,7,false),13,.8).flatMap(l=>[-1,1].map(s=>plate(l,offset(l,1.6,false),s>0?.12:-6.1,5.98,2))),mounts(some(offset(back,8.6,false),4),5)]);
       for(let k=0;k<16;k++){
         const deg=22.5*k,pc=piece('cladding','Inner wall, '+deg.toFixed(1)+'°',deg,{dx:110,out:30,front:zone(deg)});
         add(pc,panels,'steel','Cladding panels');
@@ -409,11 +419,18 @@
       // Upper dump plates: 64 poloidal beams of 8 tiles (S12).
       const roof=[...between(outWall,([r,z])=>r<303)].concat(between(inWall,([r,z])=>z>186).slice(1)).sort((p,q)=>p[0]-q[0]);
       const beam=merge(pieceUp(roof,8,.7).map(l=>plate(l,offset(l,-5,false),-2.25,4.5,1)));
-      const rail=plate(offset(roof,-5.6,false),offset(roof,-11,false),-1.1,2.2,1);
+      const rail=merge([plate(offset(roof,-5.6,false),offset(roof,-11,false),-1.1,2.2,1),mounts(some(offset(roof,-11,false),3),.8)]);
       for(let n=1;n<=8;n++){
         const q=(n-1)*45,pc=piece('dump','Octant '+n,q,{dx:110,dz:240,lift:30,front:zone(q)}),at=seq(8,k=>spin(-19.6875+5.625*k));
         inst(pc,beam,'beryllium',at,'Dump plate tiles');inst(pc,rail,'steel2',at,'Carrier beams');
       }
+    }
+
+    // Feet under the divertor coils.
+    for(const pc of pieces.filter(p=>p.userData.part==='divCoils')){
+      const [name,r0,r1,z0,z1]=D.div.find(d=>d[0]===pc.userData.label);
+      const at={D1:[[r0+.4,z0+8],[r0+.4,z1-8]],D2:[[r0+8,z0+.4],[r1-6,z0+.4]],D3:[[r0+6,z0+.4],[r1-5,z0+.4]],D4:[[r0+6,z0+.4],[r1-.4,z1-10]]}[name];
+      partedAt(pc,mounts(at,1.1),'steel2',seq(16,k=>11.25+22.5*k),'Coil feet');
     }
 
     // ---------- Divertor. Tile outlines read off S12 (+-2 cm) ----------
@@ -438,13 +455,16 @@
       const wedge=merge(seq(2,i=>arc([[255.4,-163.7],[282,-171.4],[282,-175.8],[255.4,-175.8]],-span/2+i*span/2+g/2,span/2-g,3)));
       const base=merge([arc([[230,-177.7],[302,-178.6],[302,-180.6],[230,-180.6]],-span/2+.05,span-.1,5),arc([[230.4,-177.6],[236,-177.6],[236,-171.6],[231.4,-171.6],[231.4,-170],[236,-170],[236,-138.6],[230.4,-138.6]],-span/2+.05,span-.1,5),
         arc([[294,-177.8],[298,-178],[300.6,-150],[300.6,-139],[294,-141.4]],-span/2+.05,span-.1,5)]);
+      // Feet pass between the coils D2 and D3 and outside D3.
+      const feet=merge([266.5,298.5].map(r=>arc([[r-1.5,-180.5],[r+1.5,-180.5],[r+1.5,toWall([r,-215])[1]-1],[r-1.5,toWall([r,-215])[1]-1]],-1.2,2.4,1)));
       const arm=merge([-1,1].flatMap(s=>[box(299,331,s*24-2,s*24+2,-133,-126.4).translate(0,0,-3),box(215,231,s*18-2,s*18+2,-139,-134)]));
+      const foot=merge([base,arm,feet]);
       for(let k=0;k<M;k++){
-        const deg=(k+.5)*span,pc=piece('divertor','Sector at '+deg+'°',deg,{dx:110,dz:-330,lift:40,front:zone(deg),best:k===3});
+        const deg=(k+.5)*span,pc=piece('divertor','Sector at '+deg+'°',deg,{dx:110,dz:-330,lift:40,front:zone(deg),best:k===21});
         for(const [sub,geo] of Object.entries(cut))add(pc,geo,'coated',sub,{ex:ex[sub]});
         inst(pc,lamella,'tungsten',at,'Tile 5 lamellae',{ex:[0,0,78]});
         add(pc,wedge,'steel','Tile 5 carrier',{ex:[0,0,42]});
-        add(pc,merge([base.clone(),arm.clone()]),'steel2','Base structure');
+        add(pc,foot,'steel2','Base structure');
       }
     }
 
@@ -456,7 +476,7 @@
       const screen=merge([-1,1].flatMap(s=>bars.map(l=>plate(l.slice(0,4),offset(l,1.8,false),half(s)-4.8,9.6,3))));
       const straps=merge([-7.6,-2.8,2.8,7.6].map(t=>plate(offset(face,6,false),offset(face,8,false),t-1.5,3,1)));
       const housing=merge([plate(offset(face,15,false),offset(face,18,false),-hw,2*hw,7),...[-hw,-.35,hw-.5].map(t=>plate(offset(face,.4,false),offset(face,15,false),t,.5+(t===-.35?.2:0),1)),
-        ...[[0,2],[face.length-3,face.length]].map(([i,j])=>plate(offset(face,2.2,false).slice(i,j),offset(face,15,false).slice(i,j),-hw,2*hw,7))]);
+        mounts(some(offset(face,18,false),4),6),...[[0,2],[face.length-3,face.length]].map(([i,j])=>plate(offset(face,2.2,false).slice(i,j),offset(face,15,false).slice(i,j),-hw,2*hw,7))]);
       for(const [a,b,deg] of [[1,2,22.5],[2,3,67.5],[5,6,202.5],[6,7,247.5]]){
         const pc=piece('icrh','Between octants '+a+' and '+b,deg,{dx:110,out:-40,front:zone(deg),best:deg===22.5});
         add(pc,screen,'steel','Faraday screen',{ex:[-46,0,0]});add(pc,straps,'copper','Current straps',{ex:[-20,0,0]});add(pc,housing,'steel2','Antenna housing');
@@ -496,7 +516,7 @@
       const tubes=get('tube'),drums=get('drum'),backs=get('back');
       for(const n of [4,8]){
         const q=(n-1)*45,pc=piece('nbi','Octant '+n,q,{dx:470*Math.cos(tilt*DEG),dy:470*Math.sin(tilt*DEG),out:70});
-        add(pc,body,'blue','Injector box');add(pc,ribs,'steel2','Box ribs');add(pc,frame,'steel2','Support frame');
+        add(pc,body,'blue','Injector box');add(pc,ribs,'steel2','Box ribs');add(pc,frame,'graphite','Support frame');
         add(pc,merge([neckIn.clone(),stub.clone(),collar.clone()]),'steel','Beam duct');add(pc,valve,'steel2','Rotary valve');
         add(pc,merge([tubes.clone(),backs.clone()]),'steel','Ion sources');add(pc,drums,'teal','Source insulators');
       }

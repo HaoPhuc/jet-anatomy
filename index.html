@@ -386,15 +386,15 @@ const U = {
   uScale: { value: S },
 };
 const THEMES = {
-  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.11, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
-  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.12, inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
-  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.15, inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
-  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.12, inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
+  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.05, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
+  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.055, inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
+  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.07, inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
+  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.05, inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
 };
 const SHIPPED = document.documentElement.dataset.themes.split(/\s+/).filter((n) => THEMES[n]);
 $('theme').replaceChildren(...SHIPPED.map((n) => { const o = el('option', '', THEMES[n].name); o.value = n; return o; }));
 $('themeWrap').hidden = true;
-const TONES = {steel:'#d6d9df',steel2:'#939eaf',bolt:'#4a6078',copper:'#cc6637',bronze:'#ce8047',blue:'#637b96',gold:'#eca049',glass:'#5396af',graphite:'#364e69',arrayTile:'#60758b',tungsten:'#60758b',beryllium:'#a9b7b2',iron:'#c4552f',wrap:'#c7a56a',coated:'#7f8ea1',teal:'#34818e',plasma:'#f6509e'};
+const TONES = {steel:'#d6d9df',steel2:'#939eaf',bolt:'#4a6078',copper:'#cc6637',bronze:'#ce8047',blue:'#637b96',gold:'#eca049',glass:'#5396af',graphite:'#364e69',arrayTile:'#60758b',tungsten:'#60758b',beryllium:'#a9b7b2',iron:'#b85231',wrap:'#c7a56a',coated:'#7f8ea1',teal:'#34818e',plasma:'#f6509e'};
 const HOLO_COLOR = new THREE.Color('#3880d2'), HOLO_SILVER = new THREE.Color('#b0bde2'), SILVER_TONES = new Set(['steel','steel2','bolt']);
 let activeTheme = document.documentElement.dataset.theme in THEMES ? document.documentElement.dataset.theme : 'lab';
 let holo = activeTheme === 'dark', greyscale = activeTheme === 'greyscale', blueprint = activeTheme === 'blueprint';
@@ -500,7 +500,13 @@ void main() {
     float spec=pow(max(0.,dot(n,normalize(vec3(-.32,.56,.77)))),22.)+.38*pow(max(0.,dot(n,normalize(vec3(.8,.3,.5)))),16.);
     float streak=pow(1.-abs(n.y-.28)*.65,14.);
     c=uColor*(.31+.31*sky+.49*w)+vec3(.34,.36,.38)*spec+.13*streak+.18*pow(1.-abs(n.z),3.);
-    c=mix(c,metal(uColor,n,uLight,.24,1.15,1.,1.),.76);
+    #ifdef MATTE
+      // Painted iron, insulated coils and painted boxes: mostly diffuse, so flat tops keep their colour.
+      c=uColor*(.36+.34*sky+.52*w)+vec3(.30,.31,.33)*spec*.16;
+      c=mix(c,metal(uColor,n,uLight,.6,1.,1.,1.),.12);
+    #else
+      c=mix(c,metal(uColor,n,uLight,.24,1.15,1.,1.),.76);
+    #endif
     #ifdef ARMOUR
       vec2 uv=blockUV;
       vec2 edge=min(uv,1.-uv)/max(fwidth(uv),vec2(.0001));
@@ -672,12 +678,12 @@ function plasmaMaterial() {
   });
 }
 
-const colorMats = new Map();
+const colorMats = new Map(), MATTE = new Set(['iron','wrap','blue','graphite']);
 function colorMat(tone) {
   if (colorMats.has(tone)) return colorMats.get(tone);
   const glass = tone === 'glass';
   const m = new THREE.ShaderMaterial({
-    defines:tone==='arrayTile'?{ARMOUR:1}:{},
+    defines:tone==='arrayTile'?{ARMOUR:1}:MATTE.has(tone)?{MATTE:1}:{},
     uniforms: { ...U, uColor: { value: toneColorFor(tone, activeTheme) }, uLit: { value: 0 } },
     vertexShader: VERT, fragmentShader: glass ? FRAG_GLASS : holo ? FRAG_HOLO : greyscale ? FRAG_GREY : FRAG_COLOR,
     side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass || holo, depthWrite: !glass && !holo,
@@ -697,7 +703,7 @@ function perMesh(r, s, c, g, material) {
   material.uniformsNeedUpdate = true;
 }
 const solids = [];
-const FINE = new Set(['bolt']); // fasteners only clutter the ghost
+const FINE = new Set(['bolt', 'beryllium', 'tungsten', 'coated', 'graphite']); // fasteners and wall tiles only clutter the ghost
 let nextId = 0;
 function register(mesh, tone, o) {
   // Alpha holds the low byte, blue holds the high bits and highlight level.
@@ -925,7 +931,7 @@ const keptBy = new Map(); // each part keeps its sheets for when you come back t
 let dirty = true, hasDrawn = false, W = 1, H = 1, dpr = 1, lastCalls = 0, lastTris = 0;
 
 // ---------- Turntable camera: azimuth about z, elevation, orthographic zoom, pan ----------
-const HOME = { az: -122, el: 24 };
+const HOME = { az: -131, el: 24 };
 const ZMIN = 0.2, ZMAX = SCALE.zMax;
 const view = { az: HOME.az, el: HOME.el, zoom: 1, target: new V3() };
 const goal = { az: HOME.az, el: HOME.el, zoom: 1, target: new V3() };
