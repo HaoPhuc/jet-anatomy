@@ -504,8 +504,8 @@
       const frame=put(merge([-1,1].flatMap(y=>[s0+30,s1-30].map(x=>box(x-14,x+14,y*(w-40)-14,y*(w-40)+14,-590,-h+1))).concat([box(s0+10,s1-10,-w+10,w-10,-594,-586)])));
       // The duct turns from the port direction to the beam direction inside the valve.
       const f=Q.face+Q.gasket+Q.ft,neckIn=duct([[f,Q.hy,Q.hzo],[f+30,Q.hy+3,Q.hzo]],3);
-      const valve=put(merge([drum(66,150,48).rotateX(Math.PI/2).rotateX(Math.PI/2).translate(642,0,0),box(610,674,-30,30,74,112)]));
-      const collar=put(duct([[704,34,62],[800,48,78]],4)),stub=put(duct([[573,26,58],[590,28,58]],3));
+      const valve=put(merge([drum(66,150,48).rotateX(Math.PI/2).translate(642,0,0),box(610,674,-30,30,74,112)]));
+      const collar=put(duct([[696,34,62],[800,48,78]],4)),stub=put(duct([[573,26,58],[590,28,58]],3));
       const pini=(y,z,ty,tz)=>{
         const m=shift(s1,y,z).multiply(new THREE.Matrix4().makeRotationZ(ty*DEG)).multiply(new THREE.Matrix4().makeRotationY(-tz*DEG));
         const cyl=(r,a,b,seg=28)=>drum(r,b-a,seg).rotateZ(-Math.PI/2).translate((a+b)/2,0,0).applyMatrix4(m);
