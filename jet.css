@@ -88,6 +88,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #record .facts-row span{display:block;color:var(--muted);font:400 12px/1.35 var(--sans);margin-top:4px}
 #card #plasmaSwitch{min-height:32px}
 #inspPanel .insp-foot{border-top:1px solid var(--edge)}
+/* One pixel of panel between list and footer: a row that shows only its first pixel is then never under the footer. */
+#inspPanel .insp-foot{margin-top:1px}
 #inspPanel #record .made{min-height:37px}
 @media(pointer:coarse){
  .workbench .top .ts-tabs > :is(button,a),#card #plasmaSwitch,#inspPanel #record .made{min-height:44px!important}
