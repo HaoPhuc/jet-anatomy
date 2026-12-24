@@ -1,13 +1,22 @@
-# Status
+# STATUS (resume here)
 
 Updated 2026-12-24.
 
 ## Done
-- Workspace from the shared workbench, JET geometry (`machine.js`) and sourced data (`data.js`). Data check passes in release mode.
+- Page, geometry (`machine.js`) and sourced data (`data.js`) for JET with the ITER-like wall.
+- JET-specific checks. Shared parity checks unchanged.
+- Last runs: data check in release mode, smoke, parity 68 of 68, layout gate in four themes, offline copy. All without failures.
+- Screenshots looked at in four themes at 1440x900 and 390x844.
+- Transparent hub images in `hub/`, made by `node hub/render.mjs`.
 
 ## Next
-- Tune materials and views, rewrite the machine-specific checks, run every suite, look at screenshots in four themes.
-- Independent review of numbers, then README, AGENTS, THIRD-PARTY and hub renders.
+- Work in the findings of the independent review, then rerun every suite and pack.
+- Write `README.md` (still the text of the starter), `AGENTS.md`, `THIRD-PARTY.md` and `hub/hub-entry.json`.
 
 ## Open questions
-See "Awaiting" rows in `data.js`.
+- Port number, sizes and allocation. Vessel wall thickness. Supports and tile mounts.
+- Turns and currents of the divertor coils, turns of the outer poloidal coils, height of the error field coils.
+- Number of outer limiters and of divertor tile modules. The 24 drawn sectors are a drawing choice.
+- Injector box size. Positions of the ITER-like antenna and the shattered pellet injector.
+- Plasma edge, elongation and triangularity of a D-T pulse.
+- Sources disagree on the lower hybrid frequency (3.45 or 3.7 GHz) and on the last pulse number (105,842 or 105,929).
