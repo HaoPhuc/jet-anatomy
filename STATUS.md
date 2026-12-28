@@ -6,7 +6,7 @@ Updated 2026-12-24.
 - README, AGENTS, THIRD-PARTY and `hub/hub-entry.json` written.
 - Page, geometry (`machine.js`) and sourced data (`data.js`) for JET with the ITER-like wall.
 - JET-specific checks. Shared parity checks unchanged.
-- Last runs: data check in release mode, smoke, parity 68 of 68, layout gate in four themes, offline copy. All without failures.
+- Last runs: data check in release mode, smoke, parity 76 of 76, layout gate in four themes, offline copy. All without failures.
 - Screenshots looked at in four themes at 1440x900 and 390x844.
 - Transparent hub images in `hub/`, made by `node hub/render.mjs`.
 - Independent review done. Its findings are worked in, and every suite passed again on the repacked version.
