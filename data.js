@@ -331,5 +331,7 @@
   const spec=(id,key)=>PARTS.find(p=>p.id===id).specs.find(r=>r[0]===key);
   const HEADLINE=[['plasma','Major radius','Major radius'],['tf','Field, 2021 and 2023 record pulses','Record pulse field'],['plasma','Record fusion energy','Record energy'],['core','Weight, 1981 and 2007','Iron core']]
     .map(([id,key,label])=>[label,spec(id,key)[1],spec(id,key)[2]]);
-  root.MACHINE_DOCS={VESSEL_VIEW,IDENTITY,EXAMPLE,HEADLINE,RUN_LEAD,RUN,HISTORY,RUN_NOTES,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL};
+  const HISTORY_TITLE='History and D-T records';
+  const HELP=[['Take the divertor apart','Inspect the divertor and press Take apart, or use the link beside the machine name. The arrows beside All go through the steps. Click a tile to read its sheet.']];
+  root.MACHINE_DOCS={VESSEL_VIEW,IDENTITY,EXAMPLE,HEADLINE,RUN_LEAD,RUN,HISTORY,HISTORY_TITLE,HELP,RUN_NOTES,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL};
 })(globalThis);

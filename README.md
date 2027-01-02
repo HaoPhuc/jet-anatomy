@@ -2,7 +2,14 @@
 
 An interactive 3D study model of JET, the Joint European Torus at Culham, United Kingdom.
 
-Open **index.html** in a browser with WebGL. No install, build step, account or server is needed. Keep `vendor/`, the CSS files, `data.js` and `machine.js` beside it. **JET.html** is the same viewer in one portable file.
+The viewer is the shared package [fusion-anatomy-frame](https://github.com/HaoPhuc/fusion-anatomy-frame), pinned in `package.json`. This repository holds what makes JET itself.
+
+```sh
+npm install
+npm run build
+```
+
+The build writes the site to `dist/`. Open `dist/index.html` in a browser with WebGL, or `dist/JET.html`, the same viewer in one portable file.
 
 **Reference only.** Positions come from published papers and figures. Shapes that are not public are drawn as schematic and say so on their sheets. Do not use this model for engineering, installation or operation.
 
@@ -74,31 +81,37 @@ Where two sources disagree, both are listed and nothing is averaged. Five older 
 - Number of the last pulse. Sources give 105,842 and 105,929
 - Fasteners, seals, torques and any installation sequence
 
+## Files
+
+| File | Holds |
+| --- | --- |
+| `data.js` | Parts, values with their tags, sources, joints, run guide, history and the Lawson points |
+| `machine.js` | The geometry, from one table of sizes `D` |
+| `config.js` | Scale, opening view, material key, overview drawing and the plasma glow |
+| `machine.css`, `checks/machine.js` | Styles and tests only JET needs |
+| `page/` | Title, icon and header mark |
+| `hub/` | Entry and pictures for the hub |
+
 ## Checks
 
-You need Node 22 or newer and Chrome, Edge or Chromium. Run one browser suite at a time. On Windows, `CHECK_FLAGS=--use-angle=d3d11` uses the graphics card and is much faster.
+You need Node 22 or newer and Chrome, Edge or Chromium. On Windows, set the environment variable `CHECK_FLAGS` to `--use-angle=d3d11` to use the graphics card, which is much faster.
 
 ```sh
-node checks/check-data.mjs data.js --cite-file index.html --cite-file data.js --release
-node checks/check.mjs . checks/smoke.json out/smoke
-node checks/check.mjs . checks/parity.json out/parity
-node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states checks/states.json --drawn-elsewhere plasma --numbered-ok > out/gate.json
-node checks/check.mjs . out/gate.json out/gate
-node checks/pack.mjs
-node checks/check.mjs . checks/offline.json out/offline
+npm run check
+npm run release
 ```
 
-`--numbered-ok` is there because JET numbers its octants. In Windows PowerShell 5.1, `>` can add a byte order mark that breaks the JSON file. Run the gate line in Git Bash or PowerShell 7. `parity.json` tests the features that every machine in the hub shares.
+`check` covers the data, the shared features, the offline copy and the smoke tests with `checks/machine.js`. `release` adds the layout gate in the four themes and rejects draft values. Screenshots are written to `out/`.
 
-`node hub/render.mjs` recreates the transparent images in `hub/`. It also needs Python with Pillow.
+The pictures in `hub/` were made before the move to the package. `npx fusion-frame pictures jet` makes new ones (it needs Python with Pillow), and names the sector picture `jet-detail.webp` where `hub/hub-entry.json` still says `jet-divertor.webp`.
 
 ## Publish
 
-The folder is the site. Any static host works, also under a subfolder. Serve `index.html` with its CSS, JavaScript and `vendor/` files. There is no build command. Hand input needs HTTPS.
+`vercel.json` installs the pinned package, runs `npm run build` and serves `dist/`. Any static host can serve that folder, also under a subfolder. Hand input needs HTTPS.
 
 ## Credits
 
-Three.js: MIT. Fonts: Archivo and Red Hat Mono, OFL. See [THIRD-PARTY.md](THIRD-PARTY.md). No photograph, drawing or CAD file from any source is included. This project is independent of UKAEA and EUROfusion.
+Three.js (MIT) and the Archivo and Red Hat Mono fonts (OFL) come with the frame package. See [THIRD-PARTY.md](THIRD-PARTY.md). No photograph, drawing or CAD file from any source is included. This project is independent of UKAEA and EUROfusion.
 
 <!-- fusion-anatomy-machines:start -->
 ## All Fusion Anatomy machines
