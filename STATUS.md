@@ -1,14 +1,21 @@
 # STATUS (resume here)
 
-Updated 2026-12-24.
+Updated 2027-01-02.
 
-## Done
+## Move to the shared frame (branch `frame-2.2.0`)
+- The viewer now comes from `@haophuc/fusion-anatomy-frame` 2.2.0. Commands: `npm run check`, `npm run release`.
+- `npm run release` on 2027-01-02 with the public frame 2.2.0: data, parity 76, offline 47, smoke 190 and gate 3717, no failures.
+- `numberedNames` in `package.json` tells the gate why the octants carry numbers.
+- A merge into `main` updates the live site, so the owner decides.
+- `README.md`, `AGENTS.md` and `THIRD-PARTY.md` describe the new files and commands.
+
+## Done before the move
 - README, AGENTS, THIRD-PARTY and `hub/hub-entry.json` written.
 - Page, geometry (`machine.js`) and sourced data (`data.js`) for JET with the ITER-like wall.
 - JET-specific checks. Shared parity checks unchanged.
 - Last runs: data check in release mode, smoke, parity 76 of 76, layout gate in four themes, offline copy. All without failures.
 - Screenshots looked at in four themes at 1440x900 and 390x844.
-- Transparent hub images in `hub/`, made by `node hub/render.mjs`.
+- Transparent hub images in `hub/`, made by the old `hub/render.mjs`. `npx fusion-frame pictures jet` replaces it.
 - Independent review done. Its findings are worked in, and every suite passed again on the repacked version.
 
 ## Next

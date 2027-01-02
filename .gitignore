@@ -1,4 +1,7 @@
+.frame/
+dist/
 out/
-.claude/
 node_modules/
 private/
+.claude/
+*.log

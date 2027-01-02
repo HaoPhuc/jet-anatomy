@@ -196,7 +196,7 @@
     }
     const partedAt=(pc,g,tone,angles,sub)=>{for(const front of [false,true]){const list=angles.filter(a=>zone(a)===front);if(list.length)inst(pc,g,tone,list.map(a=>spin(a)),sub,{mode:front?'front':'back'})}};
 
-    // ---------- Plasma. The same function as the shader in index.html ----------
+    // ---------- Plasma. The same section as the glow, MachinePlasma.dshape(D.plasma) in config.js: keep them equal ----------
     {
       const {R,a,Z0,kU,kL,dU,dL,z0,zx,legs,w}=D.plasma,g0=Math.sqrt(1-z0*z0),s0=-z0/g0,U0=zx-z0,c=(-g0-s0*U0)/(U0*U0);
       const half=(t,up)=>up||t<z0?Math.sqrt(Math.max(0,1-t*t)):g0+s0*(t-z0)+c*(t-z0)**2;
